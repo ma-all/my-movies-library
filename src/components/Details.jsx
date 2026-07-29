@@ -9,26 +9,27 @@ const Details = (props) => {
     return (
         <>
             <center>
-                {/* <div className="movie-container"> */}
-                <div className="movie-card">
+                <div className='movie-container'>
                     <br/>
 
-                    <h2>{props.title}</h2>
-                    <img style={imgSize} src={props.img} alt={props.imgAlt}/>
+                    {props.addMovies.map(moviee => (
+                        <div className="movie-card">
+                            <h2>{props.title}</h2>
+                            <img style={imgSize} src={props.img} alt={props.imgAlt}/>
 
-                    <br/>
+                            <br/>
 
-                    <p>Genre: {props.genre}</p>
-                    <p>Release Year: {props.year}</p>
-                    <p>Have you watched it?</p>
-                    <Watched isWatched={props.isWatched} />
-                        
-                    <br/>
+                            <p>Genre: {props.genre}</p>
+                            <p>Release Year: {props.year}</p>
+                            <p>Have you watched it?</p>
+                            <Watched isWatched={props.isWatched} />
+                                
+                            <br/>
 
-                    <Button />
-
+                            <Button />
+                        </div>
+                    ))}
                 </div>
-                {/* </div> */}
             </center>
         </>
     )

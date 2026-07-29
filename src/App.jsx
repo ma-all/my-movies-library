@@ -1,7 +1,9 @@
 import Details from './components/Details'
 import Button from './components/Button'
 import Watched from './components/Watched'
+import Form from './components/Form'
 import './App.css'
+import { useState } from 'react'
 
 function App() {
 
@@ -35,15 +37,21 @@ function App() {
     },
   ]
 
+  const [addMovies, setAddMovies] = useState([])
+
   return (
     <>
       <h1>My Movies</h1>
-      <section className='movie-container'>
+      {/* <section className='movie-container'>
         {movies.map((movie) => (
           <Details title={movie.title} img={movie.img} imgAlt={movie.imgAlt} genre={movie.genre} year={movie.year} isWatched={movie.isWatched} />
         ))}
         
-      </section>
+      </section> */}
+      <Form addMovies={addMovies} setAddMovies={setAddMovies}/>
+      <br/>
+
+      <Details addMovies={addMovies} />
     </>
   )
 }
